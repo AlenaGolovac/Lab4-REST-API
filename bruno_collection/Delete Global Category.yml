@@ -1,0 +1,19 @@
+info:
+  name: Delete Global Category
+  type: http
+  seq: 37
+
+http:
+  method: DELETE
+  url: "{{base_url}}/category/{{global_id}}"
+  auth: none
+  headers:
+    - name: Authorization
+      value: "Bearer {{admin_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

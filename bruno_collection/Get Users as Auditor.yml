@@ -1,0 +1,19 @@
+info:
+  name: Get Users as Auditor
+  type: http
+  seq: 9
+
+http:
+  method: GET
+  url: "{{base_url}}/users"
+  auth: none
+  headers:
+    - name: Authorization
+      value: "Bearer {{auditor_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

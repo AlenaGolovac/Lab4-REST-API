@@ -1,0 +1,19 @@
+info:
+  name: Get Record by ID
+  type: http
+  seq: 28
+
+http:
+  method: GET
+  url: "{{base_url}}/record/{{record_id}}"
+  auth: none
+  headers:
+    - name: Authorization
+      value: "Bearer {{user_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

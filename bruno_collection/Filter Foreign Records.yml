@@ -1,0 +1,19 @@
+info:
+  name: Filter Foreign Records
+  type: http
+  seq: 32
+
+http:
+  method: GET
+  url: "{{base_url}}/record?user_id=2"
+  auth: none
+  headers:
+    - name: Authorization
+      value: "Bearer {{user_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

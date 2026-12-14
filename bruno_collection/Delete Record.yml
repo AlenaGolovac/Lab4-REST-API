@@ -1,0 +1,19 @@
+info:
+  name: Delete Record
+  type: http
+  seq: 33
+
+http:
+  method: DELETE
+  url: "{{base_url}}/record/{{record_id}}"
+  auth: none
+  headers:
+    - name: Authorization
+      value: "Bearer {{user_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

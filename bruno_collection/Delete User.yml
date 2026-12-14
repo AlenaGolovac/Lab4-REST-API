@@ -1,0 +1,19 @@
+info:
+  name: Delete User
+  type: http
+  seq: 16
+
+http:
+  method: DELETE
+  url: "{{base_url}}/user/999999"
+  auth: none
+  headers:
+    - name: Authorization
+      value: "Bearer {{admin_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

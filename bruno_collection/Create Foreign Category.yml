@@ -1,0 +1,32 @@
+info:
+  name: Create Foreign Category
+  type: http
+  seq: 20
+
+http:
+  method: POST
+  url: "{{base_url}}/category"
+  auth: none
+  headers:
+    - name: Authorization
+      value: "Bearer {{admin_token}}"
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Bruno Foreign",
+        "user_id": 3
+      }
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        if (res.getStatus() === 201) bru.setVar("foreign_id", res.getBody().id);
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

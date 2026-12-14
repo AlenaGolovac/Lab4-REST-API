@@ -1,0 +1,29 @@
+info:
+  name: Login Auditor
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: "{{base_url}}/login"
+  auth: none
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Auditor",
+        "password": "Auditor12345"
+      }
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        bru.setVar("auditor_token", res.getStatus() === 200 ? res.getBody().access_token : "");
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

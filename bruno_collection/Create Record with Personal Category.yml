@@ -1,0 +1,26 @@
+info:
+  name: Create Record with Personal Category
+  type: http
+  seq: 26
+
+http:
+  method: POST
+  url: "{{base_url}}/record"
+  auth: none
+  headers:
+    - name: Authorization
+      value: "Bearer {{user_token}}"
+  body:
+    type: json
+    data: |-
+      {
+        "category_id": {{personal_id}},
+        "amount": "250.00"
+      }
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

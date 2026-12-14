@@ -1,0 +1,31 @@
+info:
+  name: Create Global Category
+  type: http
+  seq: 17
+
+http:
+  method: POST
+  url: "{{base_url}}/category/global"
+  auth: none
+  headers:
+    - name: Authorization
+      value: "Bearer {{admin_token}}"
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Bruno Global"
+      }
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        if (res.getStatus() === 201) bru.setVar("global_id", res.getBody().id);
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
